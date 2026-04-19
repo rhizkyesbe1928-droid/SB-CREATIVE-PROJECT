@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* KUNCI SUPAYA NGE-LINK HALUS */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    background-color: #000000;
+}
+
+.wrapper {
+    display: flex;
+}
+
+/* SIDEBAR KIRI (DIKUNCI) */
+.sidebar {
+    width: 280px;
+    background-color: #000;
+    height: 100vh;
+    padding: 60px 40px;
+    position: fixed; /* Kunci agar menu tidak ikut tergulung */
+    border-right: 1px solid #222;
+}
+
+/* KONTEN KANAN (DIBERI JARAK) */
+.main-content {
+    /* Jarak kiri harus SAMA dengan lebar sidebar (280px) */
+    margin-left: 280px; 
+    width: calc(100% - 280px);
+    background-color: #000;
+}
+
+.logo-box { margin-bottom: 60px; position: relative; }
+.first-name { font-size: 2rem; font-weight: 300; display: block; }
+.last-name { font-size: 2rem; font-weight: 800; display: block; letter-spacing: -1px; }
+.sub-logo { position: absolute; bottom: -5px; right: 20px; font-size: 2.5rem; color: #ffcc00; font-weight: 800; }
+
+.nav-menu ul { list-style: none; }
+.nav-menu li { margin-bottom: 20px; }
+.nav-menu a {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover { color: #fff; }
+
+/* KONTEN KANAN */
+.main-content {
+    margin-left: 280px; /* Jarak agar tidak tertutup sidebar */
+    width: calc(100% - 280px);
+}
+
+.section {
+    min-height: 100vh;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-section {
+    height: 100vh; /* Memastikan tinggi selalu 100% layar laptop/HP */
+    width: 100%;
+    
+    /* PENGATURAN FOTO AGAR TIDAK TERPOTONG */
+    background-image: url('Foto-saya.jpeg'); 
+    background-size: cover;      /* Foto akan menutupi area tanpa gepeng */
+    background-position: top center; /* Fokus ke area atas/kepala agar tidak terpotong atasnya */
+    background-repeat: no-repeat;
+    
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Tambahan untuk menjaga proporsi di layar lebar */
+@media (min-width: 1024px) {
+    .hero-section {
+        background-attachment: fixed; /* Memberikan efek parallax keren saat di-scroll */
+    }
+}
+
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.hero-text h1 { font-size: 5rem; letter-spacing: -4px; }
+
+/* CONTENT SECTION */
+.content-section { background-color: #0a0a0a; }
+.bg-alt { background-color: #111; }
+
+.section-title {
+    font-size: 0.8rem;
+    color: #ffd414;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+h2 { margin-bottom: 20px; }
+p { font-size: 1.1rem; color: #ccc; line-height: 1.8; margin-bottom: 20px; max-width: 600px; }
+
+/* GRID SKILLS */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: #1a1a1a;
+    padding: 30px;
+    border: 1px solid #ffb507;
+}
+
+.skill-card h3 { font-size: 1rem; margin-bottom: 10px; color: #fff; }
+.skill-card p { font-size: 0.8rem; margin: 0; }
+
+/* TIMELINE */
+.timeline-item { margin-bottom: 40px; border-left: 2px solid #ffcc00; padding-left: 20px; }
+.timeline-item span { font-size: 0.8rem; color: #666; }
+
+/* MOBILE */
+/* --- PERBAIKAN KHUSUS MOBILE (HP) --- */
+@media (max-width: 900px) {
+    /* 1. Hilangkan posisi kaku (fixed) pada sidebar */
+    .sidebar {
+        position: relative; /* Sidebar tidak lagi nempel, tapi ikut tergulung */
+        width: 100%;
+        height: auto;
+        padding: 40px 20px;
+        border-right: none;
+        border-bottom: 1px solid #222;
+    }
+
+    /* 2. Hilangkan margin-left agar konten tidak tergeser ke kanan */
+    .main-content {
+        margin-left: 0; 
+        width: 100%;
+        height: auto;
+        overflow: visible; /* Biarkan HP melakukan scroll normal */
+    }
+
+    /* 3. Atur Menu Navigasi agar berjejer (tidak memanjang ke bawah) */
+    .nav-menu ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .nav-menu li {
+        margin-bottom: 0;
+    }
+
+    /* 4. Kecilkan ukuran teks agar pas di layar HP */
+    .hero-text h1 {
+        font-size: 2.5rem; /* Ukuran teks HELLO lebih kecil */
+        letter-spacing: -2px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr; /* Skill jadi 1 baris saja */
+    }
+
+    .section {
+        padding: 60px 20px; /* Kurangi ruang kosong di pinggir */
+        min-height: auto;
+    }
+    
+}
+
+/* Sembunyikan teks di layar HP yang sangat kecil (opsional) */
+@media (max-width: 480px) {
+    .whatsapp-float span {
+        display: none;
+    }
+    .whatsapp-float {
+        padding: 15px;
+        border-radius: 50%;
+    }
+}
+
+/* --- TOMBOL WHATSAPP MELAYANG (FIXED) --- */
+.whatsapp-float {
+    position: fixed; /* Mengunci posisi di layar */
+    bottom: 30px;    /* Jarak dari bawah */
+    right: 30px;     /* Jarak dari kanan */
+    background-color: #25d366; 
+    color: #fff !important; 
+    padding: 12px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    z-index: 9999; /* Pastikan angka ini paling tinggi agar tidak tertutup */
+    transition: 0.3s ease-in-out;
+}
+
+/* Ukuran Icon WA */
+.whatsapp-float img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Efek saat kursor menempel */
+.whatsapp-float:hover {
+    transform: translateY(-5px); /* Sedikit melompat ke atas */
+    background-color: #128c7e;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6) }
